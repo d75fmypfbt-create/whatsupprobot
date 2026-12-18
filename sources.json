@@ -1,0 +1,67 @@
+{
+  "_help": "Each source: start pages to read, which links on them are event pages (follow = regex), and how many event pages to open per run. {p} = page number 1..pages, {day} = today+0..days-1 (YYYY-MM-DD). ai_only = no structured data expected, read with AI (needs ANTHROPIC_API_KEY). Set enabled to false to switch a source off.",
+  "sources": [
+    {
+      "name": "iabilet",
+      "enabled": true,
+      "start": ["https://www.iabilet.ro/bilete-in-bucuresti?page={p}"],
+      "pages": 8,
+      "follow": "^https://www\\.iabilet\\.ro/bilete-[a-z0-9-]+-\\d+/?",
+      "max_details": 150
+    },
+    {
+      "name": "onevent",
+      "enabled": true,
+      "start": ["https://www.onevent.ro/orase/bucuresti/calendar/?de={day}"],
+      "days": 14,
+      "follow": "^https://www\\.onevent\\.ro/evenimente/[a-z0-9-]+/?$",
+      "max_details": 150
+    },
+    {
+      "name": "zilesinopti",
+      "enabled": true,
+      "start": ["https://zilesinopti.ro/evenimente-bucuresti/?zi={day}"],
+      "days": 14,
+      "follow": "^https://zilesinopti\\.ro/(evenimente/[a-z0-9-]+/?$|\\?p=\\d+$)",
+      "max_details": 150
+    },
+    {
+      "name": "livetickets",
+      "enabled": true,
+      "start": ["https://www.livetickets.ro/evenimente"],
+      "follow": "^https://www\\.livetickets\\.ro/bilete/[a-z0-9-]+/?$",
+      "max_details": 100
+    },
+    {
+      "name": "entertix",
+      "enabled": true,
+      "start": ["https://www.entertix.ro/"],
+      "follow": "^https://www\\.entertix\\.ro/evenimente/\\d+/[a-z0-9-]*bucuresti[a-z0-9-]*\\.html$",
+      "max_details": 80
+    },
+    {
+      "name": "eventbook",
+      "enabled": true,
+      "start": ["https://eventbook.ro/city/bucuresti?page={p}"],
+      "pages": 6,
+      "follow": "^https://eventbook\\.ro/(?!other/|city/|hall/|organizer/)[a-z]+/[a-z0-9-]+/?$",
+      "max_details": 80
+    },
+    {
+      "name": "ra",
+      "enabled": true,
+      "start": ["https://ra.co/events/ro/bucharest"],
+      "follow": "^https://ra\\.co/events/\\d+$",
+      "max_details": 60,
+      "type_hint": "party"
+    },
+    {
+      "name": "news",
+      "enabled": true,
+      "ai_only": true,
+      "start": ["https://www.bucurestifm.ro/", "https://playtech.ro/", "https://observatornews.ro/social/"],
+      "follow": "(ce-evenimente|evenimente-in-bucuresti|ce-faci-in-bucuresti|unde-iesim|weekend.*bucuresti)",
+      "max_details": 6
+    }
+  ]
+}
